@@ -11,6 +11,7 @@
 | "创建 React 项目" | React 19 + Vite + TailwindCSS V4 + shadcn/ui |
 | "创建 Python 后端" | FastAPI + UV + SQLModel + AsyncPG |
 | "创建 Go 后端" | Gin + GORM + Viper |
+| "新建小程序" | Taro 4.x + React + TailwindCSS V4 + 跨端支持 |
 | "生成落地页" | 10 个标准 Section + Framer Motion 动画 |
 | "动画提升" | 为现有项目添加 Apple 级动效 |
 
@@ -86,6 +87,19 @@ Claude：[复制模板 → go mod tidy → 启动服务]
         项目已创建，运行 go run cmd/api/main.go 启动
 ```
 
+### 创建 Taro 小程序
+
+```
+你：新建一个小程序项目
+
+Claude：请选择初始化模式...
+
+你：A
+
+Claude：[复制模板 → 安装依赖 → 启动开发]
+        项目已创建，运行 npm run dev:weapp 启动微信小程序开发
+```
+
 ### 生成落地页
 
 ```
@@ -113,6 +127,7 @@ Claude：[分析现有组件 → 添加 Framer Motion → 配置过渡动效]
 | React 前端 | 创建 React 项目、新建前端、Web 应用 |
 | Python 后端 | Python 后端、FastAPI、创建 API |
 | Go 后端 | Go 后端、Gin 项目、Go API |
+| Taro 小程序 | 新建小程序、创建小程序、Taro 项目 |
 | 落地页 | 生成落地页、Landing Page、官网首页 |
 | 动画 | 动画提升、加动效、Apple 动画 |
 
@@ -146,6 +161,13 @@ Claude：[分析现有组件 → 添加 Framer Motion → 配置过渡动效]
 - GORM 数据库
 - Viper 配置管理
 - 标准目录结构
+
+### Taro 小程序
+- Taro 4.x 跨端框架
+- React 18 + Hooks
+- TailwindCSS V4 原子化样式
+- weapp-tailwindcss 小程序适配
+- 支持微信/支付宝/抖音/H5 多端
 
 ---
 
