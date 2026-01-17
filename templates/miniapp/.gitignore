@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 .swc
 *.local
+
+# 微信开发者工具本地配置
+project.private.config.json

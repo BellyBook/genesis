@@ -17,10 +17,10 @@
 ### 使用 Taro CLI 创建项目
 
 ```bash
-npx @tarojs/cli init {项目名} \
+bunx @tarojs/cli init {项目名} \
   --description "{项目名}" \
   --framework React \
-  --no-typescript \
+  --typescript \
   --no-build-es5 \
   --npm Npm \
   --css None \
@@ -37,7 +37,7 @@ npx @tarojs/cli init {项目名} \
 
 ```bash
 cd {项目名}
-npm install -D tailwindcss @tailwindcss/postcss postcss weapp-tailwindcss
+bun add -D tailwindcss @tailwindcss/postcss postcss weapp-tailwindcss
 ```
 
 ### 2. 配置 package.json
@@ -52,13 +52,12 @@ npm install -D tailwindcss @tailwindcss/postcss postcss weapp-tailwindcss
 }
 ```
 
-> **重要**：该脚本用于 patch Tailwind CSS v4 以支持 `rpx` 单位  
-> 若使用 pnpm@10+，需额外执行：`pnpm approve-builds weapp-tailwindcss`
+> **重要**：该脚本用于 patch Tailwind CSS v4 以支持 `rpx` 单位
 
 ### 3. 执行 patch
 
 ```bash
-npm run postinstall
+bun run postinstall
 ```
 
 ### 4. 配置 Vite 插件
@@ -112,134 +111,29 @@ export default defineConfig(async (merge, { command, mode }) => {
 
 > [tweakcn](https://tweakcn.com) 是 shadcn/ui 风格的主题生成器，提供语义化设计令牌
 
-将以下内容写入 `src/app.css`（完整替换）：
+将模板文件内容写入 `src/app.css`（完整替换）：
 
-```css
-@import "tailwindcss";
-
-/* ============================================================
-   CYBER NEON DESIGN SYSTEM (tweakcn)
-   霓虹粉 #ff00c8 + 赛博青 #00ffcc | Outfit 字体
-   ============================================================ */
-
-/* ------------------------------------------------------------
-   LIGHT MODE
-   ------------------------------------------------------------ */
-:root {
-  --background: #f8f9fa;
-  --foreground: #0c0c1d;
-  --card: #ffffff;
-  --card-foreground: #0c0c1d;
-  --popover: #ffffff;
-  --popover-foreground: #0c0c1d;
-  --primary: #ff00c8;
-  --primary-foreground: #ffffff;
-  --secondary: #f0f0ff;
-  --secondary-foreground: #0c0c1d;
-  --muted: #f0f0ff;
-  --muted-foreground: #0c0c1d;
-  --accent: #00ffcc;
-  --accent-foreground: #0c0c1d;
-  --destructive: #ff3d00;
-  --destructive-foreground: #ffffff;
-  --border: #dfe6e9;
-  --input: #dfe6e9;
-  --ring: #ff00c8;
-  --chart-1: #ff00c8;
-  --chart-2: #9000ff;
-  --chart-3: #00e5ff;
-  --chart-4: #00ffcc;
-  --chart-5: #ffe600;
-  --radius: 0.5rem;
-}
-
-/* ------------------------------------------------------------
-   DARK MODE
-   ------------------------------------------------------------ */
-.dark {
-  --background: #0c0c1d;
-  --foreground: #eceff4;
-  --card: #1e1e3f;
-  --card-foreground: #eceff4;
-  --popover: #1e1e3f;
-  --popover-foreground: #eceff4;
-  --primary: #ff00c8;
-  --primary-foreground: #ffffff;
-  --secondary: #1e1e3f;
-  --secondary-foreground: #eceff4;
-  --muted: #151530;
-  --muted-foreground: #8085a6;
-  --accent: #00ffcc;
-  --accent-foreground: #0c0c1d;
-  --destructive: #ff3d00;
-  --destructive-foreground: #ffffff;
-  --border: #2e2e5e;
-  --input: #2e2e5e;
-  --ring: #ff00c8;
-  --chart-1: #ff00c8;
-  --chart-2: #9000ff;
-  --chart-3: #00e5ff;
-  --chart-4: #00ffcc;
-  --chart-5: #ffe600;
-}
-
-/* ------------------------------------------------------------
-   TAILWIND CSS V4 @theme
-   ------------------------------------------------------------ */
-@theme inline {
-  --font-sans: Outfit, system-ui, sans-serif;
-  --font-mono: "Fira Code", monospace;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-/* ------------------------------------------------------------
-   BASE STYLES
-   ------------------------------------------------------------ */
-@layer base {
-  page {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: Outfit, system-ui, sans-serif;
-  }
-}
-```
-
-### 验证主题生效
-
-修改 `src/pages/index/index.jsx`，使用语义化设计令牌创建主题展示页面。
+**模板位置**：`~/.claude/skills/genesis/templates/web-react/src/app.css`
 
 ---
 
-## 四、清理无关资源
+## 四、功能依赖安装
+
+### 图标库
+
+```bash
+bun add lucide-react
+```
+
+### 样式工具
+
+```bash
+bun add clsx
+```
+
+---
+
+## 五、清理与替换
 
 ### 1. 删除无用 CSS 文件
 
@@ -247,23 +141,57 @@ export default defineConfig(async (merge, { command, mode }) => {
 rm src/pages/index/index.css
 ```
 
-### 2. 删除 stylelint 配置文件
+### 2. 删除页面配置文件
+
+```bash
+rm src/pages/index/index.config.ts
+```
+
+### 3. 删除 stylelint 配置文件
 
 ```bash
 rm stylelint.config.mjs
 ```
 
-### 3. 移除 stylelint 依赖（用 Tailwind 后不需要 CSS lint）
+### 4. 移除 stylelint 依赖
 
 ```bash
-npm uninstall stylelint stylelint-config-standard
+bun remove stylelint stylelint-config-standard
 ```
+
+### 5. 替换应用配置（整个文件内容完整替换)
+
+将模板文件内容写入项目目录的 `src/app.config.ts`（完整替换）：
+
+**模板位置**：`~/.claude/skills/genesis/templates/web-react/src/app.config.ts`
+
+### 6. 替换首页（整个文件内容完整替换)
+
+将模板文件内容写入项目目录的 `src/pages/index/index.tsx`（完整替换）：
+
+**模板位置**：`~/.claude/skills/genesis/templates/web-react/src/pages/index/index.tsx`
+
+### 7. 复制公共模块 （整个文件夹完整复制过去)
+
+将模板目录内容复制到项目目录的 `src/common/`（完整复制）：
+
+**模板位置**：`~/.claude/skills/genesis/templates/web-react/src/common/`
 
 ---
 
-## 五、初始化完成检查
+## 六、初始化完成检查
 
-- [ ] `npm run dev:weapp` 启动成功
+### 步骤确认
+
+- [ ] 一、项目初始化 — Taro CLI 创建项目
+- [ ] 二、Tailwind CSS v4 集成 — 安装依赖、配置 Vite 插件
+- [ ] 三、tweakcn 主题系统集成 — 替换 app.css
+- [ ] 四、功能依赖安装 — Vite 升级、lucide-react、clsx
+- [ ] 五、清理与替换 — 删除无用文件、替换配置、复制公共模块
+
+### 效果验证
+
+- [ ] `bun run dev:weapp` 启动成功
 - [ ] Tailwind CSS 类名生效
 - [ ] tweakcn 主题色彩正确显示
 - [ ] 深色模式切换正常（添加 `.dark` 类到 `page` 元素）

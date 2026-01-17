@@ -1,16 +1,15 @@
-
 /**
- * [INPUT]: 依赖 @tarojs/taro 的 useLaunch，依赖 ./app.css 全局样式
+ * [INPUT]: 依赖 react 的 PropsWithChildren，依赖 @tarojs/taro 的 useLaunch
  * [OUTPUT]: 对外提供 App 根组件
- * [POS]: src 的应用入口，全局生命周期管理，被 Taro 运行时调用
+ * [POS]: src/ 的应用入口，包裹所有页面组件
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-
+import { PropsWithChildren } from 'react'
 import { useLaunch } from '@tarojs/taro'
 
 import './app.css'
 
-function App({ children }) {
+function App({ children }: PropsWithChildren<any>) {
   useLaunch(() => {
     console.log('App launched.')
   })

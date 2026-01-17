@@ -1,11 +1,14 @@
 # config/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: /CLAUDE.md
 
-成员清单
-index.js: 主配置，Vite + Tailwind 插件配置，跨端构建设置
-dev.js: 开发环境，本地调试配置，热重载设置
-prod.js: 生产环境，构建优化配置，代码压缩混淆
+## 成员清单
+index.ts: 核心配置，Taro + Vite + Tailwind CSS 插件集成
+dev.ts: 开发环境配置，热更新等
+prod.ts: 生产环境配置，压缩混淆等
 
-法则: 成员完整·一行一文件·父级链接·技术词前置
+## 配置要点
+- Vite 插件顺序：postcss-config-loader-plugin → UnifiedViteWeappTailwindcssPlugin
+- rem2rpx: true 启用 rem 到 rpx 转换
+- cssEntries 指向 src/app.css 确保 Tailwind 样式被处理
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

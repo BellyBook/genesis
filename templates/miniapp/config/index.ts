@@ -1,11 +1,10 @@
 /**
- * [INPUT]: 依赖 @tarojs/cli 的 defineConfig，依赖 weapp-tailwindcss/vite 插件，依赖 ./dev ./prod 环境配置
- * [OUTPUT]: 对外提供 Taro 主配置对象
- * [POS]: config 的主配置文件，Vite + Tailwind 插件配置，跨端构建设置
+ * [INPUT]: 依赖 @tarojs/cli 的 defineConfig，依赖 weapp-tailwindcss/vite 的插件
+ * [OUTPUT]: 对外提供 Taro 构建配置
+ * [POS]: config/ 的核心配置文件，整合 dev/prod 环境配置
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-
-import { defineConfig } from '@tarojs/cli'
+import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 import { UnifiedViteWeappTailwindcssPlugin } from 'weapp-tailwindcss/vite'
 import tailwindcss from '@tailwindcss/postcss'
 import path from 'node:path'
@@ -14,10 +13,10 @@ import devConfig from './dev'
 import prodConfig from './prod'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
-export default defineConfig(async (merge, { command, mode }) => {
-  const baseConfig = {
-    projectName: 'mini0app',
-    date: '2026-1-5',
+export default defineConfig<'vite'>(async (merge, { command, mode }) => {
+  const baseConfig: UserConfigExport<'vite'> = {
+    projectName: 'bunmini',
+    date: '2026-1-17',
     designWidth: 750,
     deviceRatio: {
       640: 2.34 / 2,
@@ -43,6 +42,7 @@ export default defineConfig(async (merge, { command, mode }) => {
       type: 'vite',
       vitePlugins: [
         {
+          // PostCSS 配置加载插件，注入 Tailwind CSS
           name: 'postcss-config-loader-plugin',
           config(config) {
             if (typeof config.css?.postcss === 'object') {
@@ -61,22 +61,23 @@ export default defineConfig(async (merge, { command, mode }) => {
         pxtransform: {
           enable: true,
           config: {
-
           }
         },
         cssModules: {
-          enable: false, // 默认为 false，如需使用 css modules 功能，则设为 true
+          enable: false,
           config: {
-            namingPattern: 'module', // 转换模式，取值为 global/module
+            namingPattern: 'module',
             generateScopedName: '[name]__[local]___[hash:base64:5]'
           }
         }
       },
     },
+    alias: {
+      '@': path.resolve(__dirname, '../src'),
+    },
     h5: {
       publicPath: '/',
       staticDirectory: 'static',
-
       miniCssExtractPluginOption: {
         ignoreOrder: true,
         filename: 'css/[name].[hash].css',
@@ -88,29 +89,26 @@ export default defineConfig(async (merge, { command, mode }) => {
           config: {}
         },
         cssModules: {
-          enable: false, // 默认为 false，如需使用 css modules 功能，则设为 true
+          enable: false,
           config: {
-            namingPattern: 'module', // 转换模式，取值为 global/module
+            namingPattern: 'module',
             generateScopedName: '[name]__[local]___[hash:base64:5]'
           }
         }
-      }
+      },
     },
     rn: {
       appName: 'taroDemo',
       postcss: {
         cssModules: {
-          enable: false, // 默认为 false，如需使用 css modules 功能，则设为 true
+          enable: false,
         }
       }
     }
   }
 
-
   if (process.env.NODE_ENV === 'development') {
-    // 本地开发构建配置（不混淆压缩）
     return merge({}, baseConfig, devConfig)
   }
-  // 生产构建配置（默认开启压缩混淆等）
   return merge({}, baseConfig, prodConfig)
 })

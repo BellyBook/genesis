@@ -1,11 +1,4 @@
-
-
-/**
- * [INPUT]: 无外部依赖
- * [OUTPUT]: 对外提供生产环境配置对象
- * [POS]: config 的生产环境配置，构建优化配置，代码压缩混淆
- * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
- */
+import type { UserConfigExport } from "@tarojs/cli"
 
 export default {
   mini: {},
@@ -37,4 +30,4 @@ export default {
     //     }))
     // }
   }
-}
+} satisfies UserConfigExport<'vite'>
