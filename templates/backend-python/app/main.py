@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 app/config 的 settings，依赖 app/db/session 的 test_connection，依赖 app/router 的 api_router
+[INPUT]: 依赖 app/config 的 config，依赖 app/db/session 的 test_connection，依赖 app/router 的 api_router
 [OUTPUT]: 对外提供 app FastAPI 应用实例
 [POS]: 应用主入口，FastAPI 应用配置与启动
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
-from app.config import settings
+from app.config import config
 from app.db.session import test_connection
 from app.router import api_router
 
@@ -45,11 +45,11 @@ app = FastAPI(
     lifespan=lifespan,
     openapi_url=(
         f"/openapi.json"
-        if settings.ENVIRONMENT == "dev"
+        if config.ENVIRONMENT == "dev"
         else None
     ),
-    docs_url="/docs" if settings.ENVIRONMENT == "dev" else None,
-    redoc_url="/redoc" if settings.ENVIRONMENT == "dev" else None,
+    docs_url="/docs" if config.ENVIRONMENT == "dev" else None,
+    redoc_url="/redoc" if config.ENVIRONMENT == "dev" else None,
 )
 
 

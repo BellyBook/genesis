@@ -26,7 +26,7 @@ utils/          : 通用工具函数
 
 ```
 main.py
-  ├── config.py (settings)
+  ├── config.py (config)
   ├── db/session.py (test_connection)
   └── router/__init__.py (api_router)
 

@@ -15,7 +15,9 @@ python1/
 │   ├── config.py           # 配置中心
 │   └── main.py             # FastAPI 应用入口
 ├── .env.dev                # 开发环境变量 (不提交)
-├── local-run.sh            # 本地启动脚本
+├── deploy/                 # 部署脚本（详见 deploy/CLAUDE.md）
+│   ├── run.sh              # Docker 启动脚本（dev/prod 模式）
+│   └── local-run.sh        # 本地启动脚本（不用 Docker）
 └── pyproject.toml          # 项目依赖配置
 ```
 
@@ -26,11 +28,15 @@ python1/
 cp .env.dev .env
 # 编辑 .env 填入真实的数据库配置
 
-# 2. 启动开发服务器
-./local-run.sh
+# 2a. 本地启动（不用 Docker）
+./deploy/local-run.sh
+
+# 2b. Docker 启动
+./deploy/run.sh dev          # 开发模式（热更新）
+./deploy/run.sh prod         # 生产模式
 
 # 3. 访问 API 文档
-open http://127.0.0.1:1234/docs
+open http://127.0.0.1:12345/docs
 ```
 
 ## 开发规范

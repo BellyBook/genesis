@@ -87,7 +87,7 @@ npm install && npm run dev
 ```bash
 cp -r ~/.claude/skills/genesis/templates/backend-python {目标目录}
 cd {目标目录} && sed -i '' 's/name = "backend-python"/name = "{项目名}"/g' pyproject.toml
-uv sync && ./local-run.sh
+uv sync && ./deploy/local-run.sh
 ```
 
 **模板已包含**：FastAPI + UV + SQLModel + AsyncPG + 统一响应格式

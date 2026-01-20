@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 app/config 的 settings，依赖 sqlalchemy/sqlmodel 的异步能力
+[INPUT]: 依赖 app/config 的 config，依赖 sqlalchemy/sqlmodel 的异步能力
 [OUTPUT]: 对外提供 async_engine, get_async_session, SessionDep, test_connection
 [POS]: 数据库会话管理器，所有数据库操作的入口
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine
 from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlalchemy.orm import sessionmaker
 
-from app.config import settings
+from app.config import config
 
 
 # ============================================================================
@@ -33,7 +33,7 @@ max_overflow = pool_size
 # ============================================================================
 
 async_engine: AsyncEngine = create_async_engine(
-    str(settings.DataBaseURI),
+    str(config.DataBaseURI),
     pool_size=pool_size,
     max_overflow=max_overflow,
     pool_pre_ping=True,  # 使用前验证连接
