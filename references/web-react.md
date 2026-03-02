@@ -1,37 +1,39 @@
-# React 19 + Vite + TailwindCSS V4 初始化指南
+# React 19 + TypeScript + Vite + TailwindCSS V4 初始化指南
 
-## 0. 检查 Node.js 环境
+## 0. 检查 Bun 环境
 
 ```bash
-node -v
+bun -v
 ```
 
-**显示版本号（如 v20.x.x）**：跳到步骤 1
+**显示版本号（如 1.x.x）**：跳到步骤 1
 
 **提示 command not found**：按以下方式安装
 
-### macOS 安装 Node.js
+### macOS / Linux 安装 Bun
 
 ```bash
-brew install node
+curl -fsSL https://bun.sh/install | bash
 
 # 验证安装
-node -v && npm -v
+bun -v
 ```
 
-### Windows 安装 Node.js
+### Windows 安装 Bun
 
-1. 访问 https://nodejs.org
-2. 下载 LTS 版本
-3. 双击安装，一路 Next
-4. 重启终端，运行 `node -v` 验证
+```powershell
+powershell -c "irm bun.sh/install.ps1 | iex"
+
+# 重启终端，验证安装
+bun -v
+```
 
 ---
 
 ## 1. 创建项目并安装依赖
 
 ```bash
-npm create vite@latest . -- --template react && npm install
+bun create vite . --template react-ts && bun install
 ```
 
 ---
@@ -39,14 +41,14 @@ npm create vite@latest . -- --template react && npm install
 ## 2. 安装 TailwindCSS V4（Vite 插件版）
 
 ```bash
-npm install tailwindcss @tailwindcss/vite
+bun add tailwindcss @tailwindcss/vite
 ```
 
 ---
 
-## 3. 配置 vite.config.js
+## 3. 配置 vite.config.ts
 
-```javascript
+```typescript
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -73,9 +75,9 @@ export default defineConfig({
 
 ---
 
-## 5. 添加路径别名（可选）
+## 5. 添加路径别名
 
-### jsconfig.json
+### tsconfig.app.json 追加 paths
 
 ```json
 {
@@ -88,9 +90,9 @@ export default defineConfig({
 }
 ```
 
-### vite.config.js 追加 resolve
+### vite.config.ts 追加 resolve
 
-```javascript
+```typescript
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -114,7 +116,7 @@ export default defineConfig({
 ## 6. 安装 UI 增强库
 
 ```bash
-npm install framer-motion lucide-react clsx tailwind-variants react-icons
+bun add framer-motion lucide-react clsx tailwind-variants react-icons
 ```
 
 | 库 | 用途 |
@@ -129,7 +131,7 @@ npm install framer-motion lucide-react clsx tailwind-variants react-icons
 
 ## 7. 图标与动效约定
 
-```jsx
+```tsx
 // 系统图标 - lucide-react
 import { Menu, X, ChevronDown } from 'lucide-react'
 
@@ -159,8 +161,8 @@ src/
 ├── hooks/            # 自定义 Hooks
 ├── lib/              # 工具函数
 ├── styles/           # 全局样式
-├── App.jsx
-├── main.jsx
+├── App.tsx
+├── main.tsx
 └── index.css
 ```
 
@@ -168,9 +170,10 @@ src/
 
 ## 9. 初始化完成检查
 
-- [ ] `npm run dev` 启动成功
+- [ ] `bun dev` 启动成功
 - [ ] TailwindCSS 类名生效
 - [ ] 路径别名 `@/` 可用
+- [ ] TypeScript 类型检查通过
 - [ ] 构建 L1/L2/L3 文档，实现分形初始化
 
 等待下一步指令。

@@ -29,7 +29,7 @@
 
 ## 全局 Design Tokens
 
-```javascript
+```typescript
 // 在生成代码前，先确认以下设计变量
 const designTokens = {
   // 品牌色彩
@@ -72,7 +72,7 @@ const designTokens = {
 
 请提供以下内容变量，AI 将据此填充各 Section：
 
-```javascript
+```typescript
 const pageContent = {
   // Meta
   siteName: '',
@@ -456,30 +456,30 @@ const pageContent = {
 src/
 ├── components/
 │   ├── landing/
-│   │   ├── Hero.jsx
-│   │   ├── LogoBar.jsx
-│   │   ├── ProblemSection.jsx
-│   │   ├── FeaturesSection.jsx
-│   │   ├── HowItWorks.jsx
-│   │   ├── Testimonials.jsx
-│   │   ├── Pricing.jsx
-│   │   ├── FAQ.jsx
-│   │   ├── FinalCTA.jsx
-│   │   └── Footer.jsx
+│   │   ├── Hero.tsx
+│   │   ├── LogoBar.tsx
+│   │   ├── ProblemSection.tsx
+│   │   ├── FeaturesSection.tsx
+│   │   ├── HowItWorks.tsx
+│   │   ├── Testimonials.tsx
+│   │   ├── Pricing.tsx
+│   │   ├── FAQ.tsx
+│   │   ├── FinalCTA.tsx
+│   │   └── Footer.tsx
 │   └── ui/
 │       └── ... (shadcn components)
 ├── pages/
-│   └── LandingPage.jsx       # 组合所有 sections
+│   └── LandingPage.tsx       # 组合所有 sections
 └── lib/
-    └── motion.js             # Framer Motion variants
+    └── motion.ts             # Framer Motion variants
 ```
 
 ---
 
 ## Motion Variants 预设
 
-```javascript
-// src/lib/motion.js
+```typescript
+// src/lib/motion.ts
 export const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { 

@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 app/config 的 config，依赖 app/db/session 的 test_connection，依赖 app/router 的 api_router
+[INPUT]: 依赖 app/config 的 config，依赖 app/db/session 的 test_connection，依赖 app/router 的 api_router，依赖 app/utils/log 的 logger
 [OUTPUT]: 对外提供 app FastAPI 应用实例
 [POS]: 应用主入口，FastAPI 应用配置与启动
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from app.config import config
 from app.db.session import test_connection
 from app.router import api_router
+from app.utils.log import logger
 
 
 # ============================================================================
@@ -22,11 +23,11 @@ from app.router import api_router
 async def lifespan(app: FastAPI):
     """应用生命周期事件"""
     # 启动时
-    print("应用启动 - 测试数据库连接...")
+    logger.info("应用启动 - 测试数据库连接...")
     await test_connection()
     yield
     # 关闭时
-    print("应用关闭")
+    logger.info("应用关闭")
 
 
 # ============================================================================

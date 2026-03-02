@@ -1,4 +1,4 @@
-# app/models/
+# app/db/models/
 
 > L2 | 父级: ../CLAUDE.md
 

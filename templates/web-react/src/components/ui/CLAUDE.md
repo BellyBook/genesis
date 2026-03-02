@@ -11,10 +11,10 @@ shadcn/ui 组件库 + 微拟物光影质感升级
 - 微拟物语言：渐变背景 + 三层阴影 + 大圆角
 
 ## 成员清单
-- button.jsx: Button 按钮，渐变背景 + 立体阴影，支持 variant/size/isLoading
-- card.jsx: Card 卡片，elevated/inset 两种变体，凸起/内凹效果
-- input.jsx: Input 输入框，内凹阴影效果
-- badge.jsx: Badge 徽章，渐变背景 + 光影
+- button.tsx: Button 按钮，渐变背景 + 立体阴影，支持 variant/size/isLoading
+- card.tsx: Card 卡片，elevated/inset 两种变体，凸起/内凹效果
+- input.tsx: Input 输入框，内凹阴影效果
+- badge.tsx: Badge 徽章，渐变背景 + 光影
 
 ## 设计公式
 ```css

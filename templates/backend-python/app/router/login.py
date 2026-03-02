@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 app/schemas/base_resp 的 BaseResp，依赖 app/db/session 的 SessionDep
+[INPUT]: 依赖 app/dto/base_resp 的 BaseResp，依赖 app/db/session 的 SessionDep
 [OUTPUT]: 对外提供 router 登录路由
 [POS]: 登录模块路由，处理用户登录相关接口
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,7 +7,7 @@
 
 from fastapi import APIRouter
 
-from app.schemas.base_resp import BaseResp
+from app.dto.base_resp import BaseResp
 from app.db.session import SessionDep
 
 

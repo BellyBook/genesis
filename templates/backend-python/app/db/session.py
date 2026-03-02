@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 app/config 的 config，依赖 sqlalchemy/sqlmodel 的异步能力
+[INPUT]: 依赖 app/config 的 config，依赖 sqlalchemy/sqlmodel 的异步能力，依赖 app/utils/log 的 logger
 [OUTPUT]: 对外提供 async_engine, get_async_session, SessionDep, test_connection
 [POS]: 数据库会话管理器，所有数据库操作的入口
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -15,6 +15,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlalchemy.orm import sessionmaker
 
 from app.config import config
+from app.utils.log import logger
 
 
 # ============================================================================
@@ -51,10 +52,10 @@ async def test_connection():
         async with AsyncSession(bind=async_engine) as session:
             statement = text("SELECT 'hello'")
             result = await session.exec(statement)
-            print(result.all())
-            print("数据库连接测试成功")
+            logger.info(result.all())
+            logger.info("数据库连接测试成功")
     except Exception as e:
-        print(f"数据库连接测试失败: {str(e)}")
+        logger.error(f"数据库连接测试失败: {str(e)}")
         raise Exception(f"数据库连接测试失败: {str(e)}")
 
 

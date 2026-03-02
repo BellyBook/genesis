@@ -8,8 +8,8 @@ Python 3.13 + FastAPI + UV + SQLModel + PostgreSQL (asyncpg)
 python1/
 ├── app/                    # 应用核心代码
 │   ├── db/                 # 数据库连接与会话管理
-│   ├── models/             # SQLModel 数据库模型
-│   ├── schemas/            # Pydantic 请求/响应模型
+│   │   └── models/         # SQLModel 数据库模型
+│   ├── dto/                # Pydantic DTO，请求/响应模型
 │   ├── router/             # API 路由模块
 │   ├── utils/              # 工具函数
 │   ├── config.py           # 配置中心
@@ -42,9 +42,10 @@ open http://127.0.0.1:12345/docs
 ## 开发规范
 
 - 路由模块放 `app/router/`，每个业务域一个文件
-- 数据模型放 `app/models/`，使用 SQLModel
-- 请求/响应模型放 `app/schemas/`
+- 数据模型放 `app/db/models/`，使用 SQLModel
+- DTO 放 `app/dto/`，定义请求/响应模型
 - 所有 API 响应使用 `BaseResp` 统一格式
+- 所有日志输出使用 `from app.utils.log import logger`，禁止使用 `print`
 - 每个 Python 文件必须包含 L3 头部注释
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

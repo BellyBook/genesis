@@ -43,8 +43,8 @@ cp ~/.claude/skills/genesis/templates/backend-python/CLAUDE.md .
 │   ├── main.py             # FastAPI 应用入口
 │   ├── config.py           # 配置中心
 │   ├── db/                 # 数据库连接与会话管理
-│   ├── models/             # SQLModel 数据库模型
-│   ├── schemas/            # Pydantic 请求/响应模型
+│   │   └── models/         # SQLModel 数据库模型
+│   ├── dto/                # Pydantic DTO，请求/响应模型
 │   ├── router/             # API 路由模块
 │   └── utils/              # 工具函数
 │

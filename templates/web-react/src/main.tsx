@@ -4,13 +4,13 @@
  * [POS]: 应用启动入口，职责单一：渲染根组件
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.tsx";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+);

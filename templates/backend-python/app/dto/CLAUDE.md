@@ -1,8 +1,8 @@
-# app/schemas/
+# app/dto/
 
 > L2 | 父级: ../CLAUDE.md
 
-Pydantic 请求/响应模型模块。
+Pydantic DTO (Data Transfer Object) 模块，定义请求/响应模型。
 
 ## 成员清单
 
@@ -14,7 +14,7 @@ base_resp.py    : 统一响应模型 BaseResp，支持泛型
 ## 使用示例
 
 ```python
-from app.schemas.base_resp import BaseResp
+from app.dto.base_resp import BaseResp
 
 # 成功响应
 return BaseResp.success(data={"id": 1}, message="创建成功")

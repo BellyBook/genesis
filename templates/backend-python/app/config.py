@@ -1,5 +1,5 @@
 """
-[INPUT]: 依赖 pydantic/pydantic_settings 的配置管理能力
+[INPUT]: 依赖 pydantic/pydantic_settings 的配置管理能力，依赖 app/utils/log 的 logger
 [OUTPUT]: 对外提供 config 全局配置实例
 [POS]: 应用配置中心，管理所有环境变量与数据库连接
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,6 +7,8 @@
 
 from pydantic import PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.utils.log import logger
 
 # ============================================================================
 #  Config - 全局配置
@@ -55,4 +57,4 @@ config = Config()  # pyright: ignore[reportCallIssue]
 
 
 if __name__ == "__main__":
-    print(config.DataBaseURI)
+    logger.info(config.DataBaseURI)

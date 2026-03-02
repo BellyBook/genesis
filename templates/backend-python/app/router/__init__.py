@@ -8,7 +8,7 @@
 from fastapi import APIRouter
 
 from app.config import config
-from app.schemas.base_resp import BaseResp
+from app.dto.base_resp import BaseResp
 from . import login, user
 
 

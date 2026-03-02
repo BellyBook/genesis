@@ -127,7 +127,7 @@ function App() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="text-sm text-muted-foreground"
         >
-          Edit <code className="px-2 py-1 bg-muted rounded">src/App.jsx</code> to get started
+          Edit <code className="px-2 py-1 bg-muted rounded">src/App.tsx</code> to get started
         </motion.p>
       </main>
     </div>

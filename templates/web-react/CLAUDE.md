@@ -1,5 +1,5 @@
 # web-project - React 19 前端应用
-React 19 + Vite 6 + TailwindCSS V4 + shadcn/ui + Framer Motion
+React 19 + TypeScript + Vite 6 + TailwindCSS V4 + shadcn/ui + Framer Motion
 
 ## 目录结构
 
@@ -11,13 +11,15 @@ web-project/
 │   ├── lib/               # 工具函数
 │   ├── hooks/             # 自定义 Hooks
 │   ├── features/          # 业务功能模块
-│   ├── main.jsx           # 应用入口
-│   ├── App.jsx            # 根组件
+│   ├── main.tsx           # 应用入口
+│   ├── App.tsx            # 根组件
 │   └── index.css          # 全局样式 + CSS 变量
 ├── public/                # 静态资源
 ├── package.json           # 依赖配置
-├── vite.config.js         # Vite 配置
-├── jsconfig.json          # 路径别名 @/
+├── vite.config.ts         # Vite 配置
+├── tsconfig.json          # TypeScript 配置入口
+├── tsconfig.app.json      # 应用 TS 配置（含路径别名 @/、Vite 类型声明）
+├── tsconfig.node.json     # Node 端 TS 配置
 ├── components.json        # shadcn/ui 配置
 └── eslint.config.js       # ESLint 配置
 ```
@@ -26,6 +28,7 @@ web-project/
 
 | 类别 | 技术 | 版本 |
 |------|------|------|
+| 语言 | TypeScript | 5.7.x |
 | 框架 | React | 19.x |
 | 构建 | Vite | 6.x |
 | 样式 | TailwindCSS | 4.x |
@@ -45,13 +48,13 @@ web-project/
 ```bash
 npm install    # 安装依赖
 npm run dev    # 启动开发服务器
-npm run build  # 生产构建
+npm run build  # 类型检查 + 生产构建
 npm run preview # 预览生产构建
 ```
 
 ## 路径别名
 
-```javascript
+```typescript
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 ```

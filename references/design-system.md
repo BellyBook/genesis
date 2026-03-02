@@ -10,7 +10,7 @@ npx shadcn@latest init
 - Style: Default
 - Base color: 按需选择
 - CSS variables: Yes
-- 路径别名自动读取 jsconfig.json / tsconfig.json
+- 路径别名自动读取 tsconfig.app.json
 
 ---
 
@@ -91,7 +91,7 @@ src/
 ├── lib/
 │   └── utils.ts         # cn() 函数（自动生成）
 ├── index.css
-└── App.jsx
+└── App.tsx
 ```
 
 ---
@@ -112,7 +112,7 @@ src/
 |------|----------|
 | 安装超时 | 分批安装，每批不超过 6 个组件 |
 | npm warn Unknown user config | 可忽略，不影响安装 |
-| 路径别名报错 | 检查 jsconfig.json 中 `@/*` 配置 |
+| 路径别名报错 | 检查 tsconfig.app.json 中 `@/*` 配置 |
 | 组件样式不生效 | 确认 index.css 已导入 tailwindcss |
 
 ---

@@ -5,14 +5,14 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import * as React from "react"
-import { cva } from "class-variance-authority"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /* ========================================
    Badge 样式配置 - 渐变 + 光影
    ======================================== */
 
-const BADGE_STYLES = {
+const BADGE_STYLES: Record<string, { background: string; boxShadow: string }> = {
   default: {
     background: 'linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 80%, black) 100%)',
     boxShadow: '0 2px 6px color-mix(in srgb, var(--color-primary) 30%, transparent), inset 0 1px 0 rgba(255,255,255,0.15)',
@@ -48,8 +48,12 @@ const badgeVariants = cva(
   }
 )
 
-function Badge({ className, variant = "default", ...props }) {
-  const styleConfig = BADGE_STYLES[variant] || BADGE_STYLES.default
+interface BadgeProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant = "default", ...props }: BadgeProps) {
+  const styleConfig = BADGE_STYLES[variant ?? "default"] || BADGE_STYLES.default
 
   return (
     <div
@@ -64,3 +68,4 @@ function Badge({ className, variant = "default", ...props }) {
 }
 
 export { Badge, badgeVariants }
+export type { BadgeProps }

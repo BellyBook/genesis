@@ -6,7 +6,7 @@
  */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { cva } from "class-variance-authority"
+import { cva, type VariantProps } from "class-variance-authority"
 import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
    按钮样式配置 - 渐变 + 立体效果
    ======================================== */
 
-const BUTTON_STYLES = {
+const BUTTON_STYLES: Record<string, { background: string; boxShadow: string; hoverBoxShadow: string }> = {
   default: {
     background: 'linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 85%, black) 50%, color-mix(in srgb, var(--color-primary) 70%, black) 100%)',
     boxShadow: '0 4px 12px color-mix(in srgb, var(--color-primary) 35%, transparent), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.1)',
@@ -96,7 +96,16 @@ const buttonVariants = cva(
   }
 )
 
-const Button = React.forwardRef(({
+interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean
+  isLoading?: boolean
+  leftIcon?: React.ReactNode
+  rightIcon?: React.ReactNode
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
   className,
   variant = "default",
   size = "default",
@@ -111,8 +120,8 @@ const Button = React.forwardRef(({
   const Comp = asChild ? Slot : "button"
   const [isHovered, setIsHovered] = React.useState(false)
 
-  const styleConfig = BUTTON_STYLES[variant] || BUTTON_STYLES.default
-  const needsCustomStyle = !['ghost', 'link'].includes(variant)
+  const styleConfig = BUTTON_STYLES[variant ?? "default"] || BUTTON_STYLES.default
+  const needsCustomStyle = !['ghost', 'link'].includes(variant ?? "default")
 
   const combinedStyle = needsCustomStyle ? {
     background: styleConfig.background,
@@ -139,3 +148,4 @@ const Button = React.forwardRef(({
 Button.displayName = "Button"
 
 export { Button, buttonVariants }
+export type { ButtonProps }
